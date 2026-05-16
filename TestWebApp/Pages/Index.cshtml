@@ -1,0 +1,372 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Main Hero Section -->
+<section class="main-hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="hero-content">
+                    <h1 class="hero-title">Transform Your Life with Divine Hearts</h1>
+                    <h2 class="hero-subtitle">Interactive workshops to unleash the positive energy within</h2>
+                    <div class="hero-features mt-4 mb-4">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>100% Live & Recorded Sessions</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Lifetime Free Access</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Inner drive to succeed</span>
+                        </div>
+                    </div>
+                    <a asp-page="/Register" class="btn btn-cta btn-lg">Register Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image-container">
+                    <img src="/images/logo.jpg" alt="Divine Hearts Education" class="img-fluid rounded shadow-lg" style="max-width:150px; width:100%; height:auto;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Badge Section -->
+<section class="trust-section py-4">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="trust-stat">
+                    <h3 class="stat-number">10,000+</h3>
+                    <p class="stat-label">Sessions Taken</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="trust-stat">
+                    <h3 class="stat-number">50+</h3>
+                    <p class="stat-label">Expert Instructors</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="trust-stat">
+                    <h3 class="stat-number">4.8★</h3>
+                    <p class="stat-label">Student Rating</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What You'll Master Section -->
+<section class="mastery-section py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">What You'll Master With Our Online Sessions</h2>
+            <p class="section-subtitle">Transform your life with our comprehensive curriculum</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="mastery-card">
+                    <div class="mastery-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Academic Excellence</h4>
+                    <p>Master core subjects with expert guidance and practical applications</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="mastery-card">
+                    <div class="mastery-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h4>Technical Skills</h4>
+                    <p>Learn cutting-edge technologies and industry best practices</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="mastery-card">
+                    <div class="mastery-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Soft Skills</h4>
+                    <p>Develop communication, leadership, and teamwork abilities</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="mastery-card">
+                    <div class="mastery-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h4>Certification</h4>
+                    <p>Earn recognized credentials to boost your career prospects</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Course Curriculum Section -->
+<section class="curriculum-section py-5 bg-light">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">Complete Course Curriculum</h2>
+            <p class="section-subtitle">Comprehensive learning paths designed for your success</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="curriculum-module">
+                    <div class="module-header">
+                        <h3><i class="fas fa-book"></i> Academic Foundation</h3>
+                    </div>
+                    <div class="module-body">
+                        <ul class="module-list">
+                            <li>Core Subject Mastery</li>
+                            <li>Critical Thinking & Problem Solving</li>
+                            <li>Research & Analysis Techniques</li>
+                            <li>Study Skills & Time Management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="curriculum-module">
+                    <div class="module-header">
+                        <h3><i class="fas fa-code"></i> Technical Mastery</h3>
+                    </div>
+                    <div class="module-body">
+                        <ul class="module-list">
+                            <li>Web Development & Programming</li>
+                            <li>Data Science & Analytics</li>
+                            <li>Digital Marketing & SEO</li>
+                            <li>Mobile App Development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="curriculum-module">
+                    <div class="module-header">
+                        <h3><i class="fas fa-lightbulb"></i> Personal Development</h3>
+                    </div>
+                    <div class="module-body">
+                        <ul class="module-list">
+                            <li>Confidence Building & Public Speaking</li>
+                            <li>Goal Setting & Achievement</li>
+                            <li>Emotional Intelligence</li>
+                            <li>Stress Management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="curriculum-module">
+                    <div class="module-header">
+                        <h3><i class="fas fa-briefcase"></i> Career Advancement</h3>
+                    </div>
+                    <div class="module-body">
+                        <ul class="module-list">
+                            <li>Interview Preparation & Resume Building</li>
+                            <li>Professional Networking</li>
+                            <li>Entrepreneurship Fundamentals</li>
+                            <li>Industry Certifications</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Instructor Section -->
+<section class="instructor-section py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">Meet Our Founder</h2>
+            <p class="section-subtitle">Visionary leadership guiding your educational journey</p>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <div class="instructor-image">
+                    <img src="https://via.placeholder.com/500x600/764ba2/ffffff?text=Our+Founder" 
+                         alt="Founder" class="img-fluid rounded shadow-lg" />
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="instructor-content">
+                    <h3 class="mb-4">Transforming Lives Through Interactive Workshops</h3>
+                    <p class="lead">
+                        With over 20 years of experience in education and personal development, 
+                        our founder has dedicated their life to making quality education accessible to everyone.
+                    </p>
+                    <div class="achievements mt-4">
+                        <div class="achievement-item">
+                            <i class="fas fa-award"></i>
+                            <span>20+ Years of Educational Excellence</span>
+                        </div>
+                        <div class="achievement-item">
+                            <i class="fas fa-users"></i>
+                            <span>10,000+ Lives Transformed</span>
+                        </div>
+                        <div class="achievement-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>15+ Industry Awards & Recognition</span>
+                        </div>
+                    </div>
+                    <a asp-page="/OurFounder" class="btn btn-outline-primary mt-4">Learn More About Our Founder</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section py-5 bg-light">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">What Our Students Say</h2>
+            <p class="section-subtitle">Real stories from real students</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="testimonial-card">
+                    <div class="stars mb-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Divine Hearts transformed my life! The quality of education and support from instructors is exceptional. Highly recommended!"
+                    </p>
+                    <div class="testimonial-author mt-3">
+                        <strong>Priya Sharma</strong>
+                        <p class="text-muted mb-0">Web Development Student</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="testimonial-card">
+                    <div class="stars mb-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "The course content is very informative and well-structured. I learned so much and achieved my career goals. Thank you Divine Hearts!"
+                    </p>
+                    <div class="testimonial-author mt-3">
+                        <strong>Rahul Kumar</strong>
+                        <p class="text-muted mb-0">Data Science Graduate</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="testimonial-card">
+                    <div class="stars mb-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Amazing experience! The practical approach and real-world projects helped me land my dream job. Worth every penny!"
+                    </p>
+                    <div class="testimonial-author mt-3">
+                        <strong>Anita Desai</strong>
+                        <p class="text-muted mb-0">Digital Marketing Professional</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="cta-title mb-3">Ready to Transform Your Life?</h2>
+                <p class="cta-text">Join thousands of successful students and start your learning journey today!</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a asp-page="/Register" class="btn btn-cta-light btn-lg">Register Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Everything you need to know</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                What courses do you offer?
+                            </button>
+                        </h3>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We offer comprehensive courses in Web Development, Data Science, Digital Marketing, Mobile App Development, and more. Each course is designed with practical projects and industry-relevant skills.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                How long do I have access to the course materials?
+                            </button>
+                        </h3>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                All our courses come with lifetime access. Once enrolled, you can access course materials anytime, anywhere, and learn at your own pace.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Do I receive a certificate after completion?
+                            </button>
+                        </h3>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes! Upon successful completion of the course, you will receive an industry-recognized certificate that you can add to your resume and LinkedIn profile.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                How can I contact support if I have questions?
+                            </button>
+                        </h3>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                You can reach out to our support team through the Contact Us page, email us at support@divinehearts.com, or use the in-app chat feature. We're here to help you succeed!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

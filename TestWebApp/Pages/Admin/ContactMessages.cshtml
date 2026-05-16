@@ -1,0 +1,134 @@
+@page
+@model TestWebApp.Pages.Admin.ContactMessagesModel
+@{
+    ViewData["Title"] = "Manage Contact Messages";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>All Contact Messages (@Model.ContactMessages.Count)</h1>
+            <span class="badge bg-danger">@Model.ContactMessages.Count(m => !m.IsRead) Unread</span>
+        </div>
+        <a asp-page="/Admin/Index" class="btn btn-outline-primary">Back to Dashboard</a>
+    </div>
+
+    @if (Model.ContactMessages.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Status</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Subject</th>
+                        <th>Submitted Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var message in Model.ContactMessages)
+                    {
+                        <tr class="@(message.IsRead ? "" : "table-warning")">
+                            <td>@message.Id</td>
+                            <td>
+                                @if (message.IsRead)
+                                {
+                                    <span class="badge bg-secondary">Read</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Unread</span>
+                                }
+                            </td>
+                            <td>@message.Name</td>
+                            <td>@message.Email</td>
+                            <td>@(message.Phone ?? "N/A")</td>
+                            <td>@message.Subject</td>
+                            <td>@message.SubmittedDate.ToString("MMM dd, yyyy HH:mm")</td>
+                            <td>
+                                <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#messageModal@(message.Id)">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                @if (!message.IsRead)
+                                {
+                                    <form method="post" asp-page-handler="MarkAsRead" asp-route-id="@message.Id" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-success">
+                                            <i class="fas fa-check"></i> Mark Read
+                                        </button>
+                                    </form>
+                                }
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@message.Id" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this message?')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <!-- Message Modal -->
+                        <div class="modal fade" id="messageModal@(message.Id)" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Message Details</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <p><strong>ID:</strong> @message.Id</p>
+                                                <p><strong>Name:</strong> @message.Name</p>
+                                                <p><strong>Email:</strong> <a href="mailto:@message.Email">@message.Email</a></p>
+                                                <p><strong>Phone:</strong> @(message.Phone ?? "N/A")</p>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <p><strong>Subject:</strong> @message.Subject</p>
+                                                <p><strong>Submitted:</strong> @message.SubmittedDate.ToString("MMMM dd, yyyy HH:mm")</p>
+                                                <p><strong>Status:</strong> 
+                                                    @if (message.IsRead)
+                                                    {
+                                                        <span class="badge bg-secondary">Read</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-danger">Unread</span>
+                                                    }
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <hr />
+                                        <p><strong>Message:</strong></p>
+                                        <div class="bg-light p-3 rounded">
+                                            @message.Message
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        @if (!message.IsRead)
+                                        {
+                                            <form method="post" asp-page-handler="MarkAsRead" asp-route-id="@message.Id" class="d-inline">
+                                                <button type="submit" class="btn btn-success">Mark as Read</button>
+                                            </form>
+                                        }
+                                        <a href="mailto:@message.Email" class="btn btn-primary">Reply via Email</a>
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <h4>No contact messages found</h4>
+            <p>When visitors send messages through the contact form, they will appear here.</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,176 @@
+@page
+@model TestWebApp.Pages.Admin.OurFounderModel
+@{
+    ViewData["Title"] = "Edit Founder Profile";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h1>Edit Founder Profile</h1>
+        <div class="d-flex gap-2">
+            <a href="/OurFounder" target="_blank" class="btn btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i> Preview Page
+            </a>
+            <a asp-page="/Admin/Index" class="btn btn-outline-primary">
+                <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Profile.Id" />
+
+        <!-- ── Page Header ── -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-heading me-2"></i>Page Header</h5>
+            </div>
+            <div class="card-body row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Profile.PageTitle" class="form-label">Page Title</label>
+                    <input asp-for="Profile.PageTitle" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Profile.PageSubtitle" class="form-label">Subtitle</label>
+                    <input asp-for="Profile.PageSubtitle" class="form-control" />
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Photo & Bio ── -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-user me-2"></i>Photo &amp; Bio</h5>
+            </div>
+            <div class="card-body row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Photo</label>
+                    <input asp-for="PhotoFile" type="file" class="form-control" accept="image/*" />
+                    @if (!string.IsNullOrEmpty(Model.Profile.PhotoPath))
+                    {
+                        <img src="@Model.Profile.PhotoPath" class="img-fluid rounded mt-2 shadow-sm"
+                             alt="Current photo" style="max-height:200px;" />
+                        <p class="text-muted small mt-1">Leave blank to keep current photo.</p>
+                    }
+                </div>
+                <div class="col-md-8 row g-3">
+                    <div class="col-12">
+                        <label asp-for="Profile.BioHeading" class="form-label">Bio Heading</label>
+                        <input asp-for="Profile.BioHeading" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Profile.BioLeadText" class="form-label">Lead Paragraph</label>
+                        <textarea asp-for="Profile.BioLeadText" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Profile.BioParagraph1" class="form-label">Paragraph 1</label>
+                        <textarea asp-for="Profile.BioParagraph1" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Profile.BioParagraph2" class="form-label">Paragraph 2 <span class="text-muted small">(optional)</span></label>
+                        <textarea asp-for="Profile.BioParagraph2" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Profile.BioParagraph3" class="form-label">Paragraph 3 <span class="text-muted small">(optional)</span></label>
+                        <textarea asp-for="Profile.BioParagraph3" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Stats ── -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Stats Cards</h5>
+            </div>
+            <div class="card-body row g-3">
+                @foreach (var i in new[] { 1, 2, 3 })
+                {
+                    <div class="col-md-4">
+                        <div class="border rounded p-3">
+                            <h6 class="text-muted mb-3">Stat @i</h6>
+                            <div class="mb-2">
+                                <label class="form-label small">Value</label>
+                                @if (i == 1)      { <input asp-for="Profile.Stat1Value" class="form-control" /> }
+                                else if (i == 2)  { <input asp-for="Profile.Stat2Value" class="form-control" /> }
+                                else              { <input asp-for="Profile.Stat3Value" class="form-control" /> }
+                            </div>
+                            <div>
+                                <label class="form-label small">Label</label>
+                                @if (i == 1)      { <input asp-for="Profile.Stat1Label" class="form-control" /> }
+                                else if (i == 2)  { <input asp-for="Profile.Stat2Label" class="form-control" /> }
+                                else              { <input asp-for="Profile.Stat3Label" class="form-control" /> }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- ── Philosophy & Quote ── -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-quote-left me-2"></i>Philosophy &amp; Vision</h5>
+            </div>
+            <div class="card-body row g-3">
+                <div class="col-12">
+                    <label asp-for="Profile.Quote" class="form-label">Quote</label>
+                    <textarea asp-for="Profile.Quote" class="form-control" rows="3"></textarea>
+                </div>
+                @foreach (var i in new[] { 1, 2, 3, 4 })
+                {
+                    <div class="col-md-6">
+                        <div class="border rounded p-3">
+                            <h6 class="text-muted mb-2">Belief @i</h6>
+                            <div class="mb-2">
+                                <label class="form-label small">Title</label>
+                                @if (i == 1)      { <input asp-for="Profile.Belief1Title" class="form-control" /> }
+                                else if (i == 2)  { <input asp-for="Profile.Belief2Title" class="form-control" /> }
+                                else if (i == 3)  { <input asp-for="Profile.Belief3Title" class="form-control" /> }
+                                else              { <input asp-for="Profile.Belief4Title" class="form-control" /> }
+                            </div>
+                            <div>
+                                <label class="form-label small">Description</label>
+                                @if (i == 1)      { <input asp-for="Profile.Belief1Text" class="form-control" /> }
+                                else if (i == 2)  { <input asp-for="Profile.Belief2Text" class="form-control" /> }
+                                else if (i == 3)  { <input asp-for="Profile.Belief3Text" class="form-control" /> }
+                                else              { <input asp-for="Profile.Belief4Text" class="form-control" /> }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- ── CTA ── -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-bullhorn me-2"></i>Call to Action</h5>
+            </div>
+            <div class="card-body row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Profile.CtaHeading" class="form-label">Heading</label>
+                    <input asp-for="Profile.CtaHeading" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Profile.CtaSubtext" class="form-label">Subtext</label>
+                    <input asp-for="Profile.CtaSubtext" class="form-control" />
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end mb-5">
+            <button type="submit" class="btn btn-primary btn-lg px-5">
+                <i class="fas fa-save me-2"></i> Save Changes
+            </button>
+        </div>
+    </form>
+</div>
