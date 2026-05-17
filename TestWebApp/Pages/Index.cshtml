@@ -59,7 +59,75 @@
                     <h3 class="stat-number">4.8★</h3>
                     <p class="stat-label">Student Rating</p>
                 </div>
-            </div>
+            </div> 
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Workshops Section -->
+<section class="workshops-section py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">Upcoming Workshops</h2>
+            <p class="section-subtitle">Explore our upcoming live sessions — reserve your seat today</p>
+        </div>
+        <div class="row g-4">
+
+            @if (Model.Workshops.Any())
+            {
+                var colors = new[] { "E07A8A", "6B3060", "5BBFB5", "C4546A", "3D9E94" };
+                int ci = 0;
+                @foreach (var ws in Model.Workshops)
+                {
+                    var color = colors[ci++ % colors.Length];
+                    var imgSrc = !string.IsNullOrEmpty(ws.ImagePath)
+                        ? ws.ImagePath
+                        : $"https://placehold.co/600x320/{color}/ffffff?text={Uri.EscapeDataString(ws.Title)}";
+                    <div class="col-md-6 col-lg-4">
+                        <div class="workshop-card">
+                            <div class="workshop-image-wrap">
+                                <img src="@imgSrc" alt="@ws.Title" class="workshop-img" />
+                                <div class="workshop-date-badge">
+                                    <span class="badge-day">@ws.WorkshopDate.Day</span>
+                                    <span class="badge-month">@ws.WorkshopDate.ToString("MMM")</span>
+                                </div>
+                            </div>
+                            <div class="workshop-body">
+                                @if (!string.IsNullOrEmpty(ws.Tag))
+                                {
+                                    <span class="workshop-tag">@ws.Tag</span>
+                                }
+                                <h4 class="workshop-title">@ws.Title</h4>
+                                @if (!string.IsNullOrEmpty(ws.Description))
+                                {
+                                    <p class="workshop-desc">@ws.Description</p>
+                                }
+                                <div class="workshop-meta">
+                                    @if (!string.IsNullOrEmpty(ws.Duration))
+                                    {
+                                        <span><i class="fas fa-clock"></i> @ws.Duration</span>
+                                    }
+                                    @if (!string.IsNullOrEmpty(ws.Format))
+                                    {
+                                        <span><i class="fas fa-video"></i> @ws.Format</span>
+                                    }
+                                </div>
+                                <a asp-page="/Register" class="btn btn-workshop mt-3">Register Free <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center text-muted py-4">
+                    <i class="fas fa-calendar-alt fa-3x mb-3 d-block" style="color:var(--dh-light-pink)"></i>
+                    No upcoming workshops at the moment. Check back soon!
+                </div>
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a asp-page="/Register" class="btn btn-outline-workshops btn-lg">View All Workshops <i class="fas fa-calendar-alt"></i></a>
         </div>
     </div>
 </section>
@@ -75,37 +143,37 @@
             <div class="col-md-6 col-lg-3">
                 <div class="mastery-card">
                     <div class="mastery-icon">
-                        <i class="fas fa-graduation-cap"></i>
+                        <i class="fas fa-heart"></i>
                     </div>
-                    <h4>Academic Excellence</h4>
-                    <p>Master core subjects with expert guidance and practical applications</p>
+                    <h4>Divine Nourishment</h4>
+                    <p>Divine Nourishment for the soul, mind, and heart.Embrace peace, healing, and inner spiritual abundance.  </p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="mastery-card">
                     <div class="mastery-icon">
-                        <i class="fas fa-laptop-code"></i>
+                        <i class="fas fa-book-open"></i>
                     </div>
-                    <h4>Technical Skills</h4>
-                    <p>Learn cutting-edge technologies and industry best practices</p>
+                    <h4>Divine Wisdom</h4>
+                    <p>Unlock the power of knowledge and sharpen your mind with skills that align purpose with practice.</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="mastery-card">
                     <div class="mastery-icon">
-                        <i class="fas fa-users"></i>
+                        <i class="fas fa-hand-holding-heart"></i>
                     </div>
-                    <h4>Soft Skills</h4>
-                    <p>Develop communication, leadership, and teamwork abilities</p>
+                    <h4>Divine Connection</h4>
+                    <p>Build meaningful bonds through compassion, empathy, and heartfelt communication with those around you.</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="mastery-card">
                     <div class="mastery-icon">
-                        <i class="fas fa-certificate"></i>
+                        <i class="fas fa-star"></i>
                     </div>
-                    <h4>Certification</h4>
-                    <p>Earn recognized credentials to boost your career prospects</p>
+                    <h4>Divine Purpose</h4>
+                    <p>Discover your true calling and earn recognition that reflects your inner growth and outward excellence.</p>
                 </div>
             </div>
         </div>
@@ -194,7 +262,7 @@
         <div class="row align-items-center">
             <div class="col-lg-5 mb-4 mb-lg-0">
                 <div class="instructor-image">
-                    <img src="https://via.placeholder.com/500x600/764ba2/ffffff?text=Our+Founder" 
+                    <img src="/images/our founder.jpg"
                          alt="Founder" class="img-fluid rounded shadow-lg" />
                 </div>
             </div>

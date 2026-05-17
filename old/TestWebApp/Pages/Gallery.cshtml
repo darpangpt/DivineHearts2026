@@ -1,0 +1,70 @@
+@page
+@model TestWebApp.Pages.GalleryModel
+@{
+    ViewData["Title"] = "Gallery";
+}
+
+<div class="container">
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3">Our Gallery</h1>
+        <p class="lead">Capturing moments of learning, growth, and achievement</p>
+    </div>
+
+    <div class="gallery-filters mb-4 text-center">
+        <button class="btn btn-outline-primary active" data-filter="all">All</button>
+        <button class="btn btn-outline-primary" data-filter="events">Events</button>
+        <button class="btn btn-outline-primary" data-filter="classes">Classes</button>
+        <button class="btn btn-outline-primary" data-filter="achievements">Achievements</button>
+        <button class="btn btn-outline-primary" data-filter="community">Community</button>
+    </div>
+
+    @if (Model.GalleryItems.Any())
+    {
+        <div class="row g-4 mb-5">
+            @foreach (var item in Model.GalleryItems)
+            {
+                <div class="col-md-6 col-lg-4" data-category="@(item.Category ?? "all")">
+                    <div class="gallery-item">
+                        <img src="@item.ImagePath" class="img-fluid rounded" alt="@item.Title" />
+                        <div class="gallery-overlay">
+                            <h4>@item.Title</h4>
+                            @if (!string.IsNullOrEmpty(item.Description))
+                            {
+                                <p>@item.Description</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5 mb-5">
+            <i class="fas fa-images fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">Gallery coming soon</h4>
+            <p class="text-muted">Check back soon for photos from our events and classes.</p>
+        </div>
+    }
+
+    <div class="text-center mb-5">
+        <h2 class="mb-4">Join Our Community</h2>
+        <p class="lead mb-4">Be part of our next success story</p>
+        <a asp-page="/Register" class="btn btn-primary btn-lg">Register Now</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.gallery-filters .btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.gallery-filters .btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.dataset.filter;
+                document.querySelectorAll('[data-category]').forEach(item => {
+                    item.style.display = (filter === 'all' || item.dataset.category === filter) ? '' : 'none';
+                });
+            });
+        });
+    </script>
+}

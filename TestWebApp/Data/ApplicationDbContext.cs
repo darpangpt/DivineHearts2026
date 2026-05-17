@@ -14,6 +14,7 @@ namespace TestWebApp.Data
         public DbSet<ContactMessage> ContactMessages { get; set; }
         public DbSet<GalleryItem> GalleryItems { get; set; }
         public DbSet<FounderProfile> FounderProfiles { get; set; }
+        public DbSet<Workshop> Workshops { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

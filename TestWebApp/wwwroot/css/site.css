@@ -839,3 +839,153 @@ body {
   .section-title { font-size: 1.8rem; }
   .cta-title     { font-size: 1.8rem; }
 }
+
+/* =============================================
+   UPCOMING WORKSHOPS SECTION
+   ============================================= */
+.workshops-section {
+    background-color: var(--dh-cream);
+}
+
+.workshop-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(107, 48, 96, 0.10);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.workshop-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(107, 48, 96, 0.18);
+}
+
+.workshop-image-wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+.workshop-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.workshop-card:hover .workshop-img {
+    transform: scale(1.05);
+}
+
+.workshop-date-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--dh-gradient);
+    color: #fff;
+    border-radius: 10px;
+    padding: 6px 12px;
+    text-align: center;
+    line-height: 1.2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.workshop-date-badge .badge-day {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.workshop-date-badge .badge-month {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.workshop-body {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.workshop-tag {
+    display: inline-block;
+    background: var(--dh-light-pink);
+    color: var(--dh-plum-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.6rem;
+}
+
+.workshop-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dh-plum-dark);
+    margin-bottom: 0.5rem;
+}
+
+.workshop-desc {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.workshop-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--dh-plum);
+    font-weight: 600;
+    margin-top: 0.8rem;
+}
+
+.workshop-meta i {
+    margin-right: 4px;
+    color: var(--dh-pink);
+}
+
+.btn-workshop {
+    background: var(--dh-gradient);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 8px 22px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    align-self: flex-start;
+}
+
+.btn-workshop:hover {
+    opacity: 0.88;
+    color: #fff;
+    transform: translateX(3px);
+}
+
+.btn-outline-workshops {
+    border: 2px solid var(--dh-plum);
+    color: var(--dh-plum);
+    border-radius: 30px;
+    padding: 12px 34px;
+    font-weight: 700;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-workshops:hover {
+    background: var(--dh-gradient);
+    color: #fff;
+    border-color: transparent;
+}
+#scrollToTopBtn { position:fixed; bottom:32px; right:32px; z-index:9999; width:46px; height:46px; border-radius:50%; border:none; background:linear-gradient(135deg,#E07A8A 0%,#6B3060 100%); color:#fff; font-size:1.1rem; cursor:pointer; box-shadow:0 4px 16px rgba(107,48,96,0.35); opacity:0; transform:translateY(20px); transition:opacity 0.3s ease,transform 0.3s ease; pointer-events:none; }
+#scrollToTopBtn.stt-visible { opacity:1; transform:translateY(0); pointer-events:auto; }
+#scrollToTopBtn:hover { background:linear-gradient(135deg,#6B3060 0%,#E07A8A 100%); box-shadow:0 6px 20px rgba(107,48,96,0.5); }

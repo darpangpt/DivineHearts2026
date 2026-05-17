@@ -183,7 +183,6 @@ C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\obj\Debug\net10.0\refi
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\obj\Debug\net10.0\TestWebApp.pdb
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\obj\Debug\net10.0\TestWebApp.genruntimeconfig.cache
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\obj\Debug\net10.0\ref\TestWebApp.dll
-C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\obj\Debug\net10.0\compressed\dx1paz36tp-{0}-uoofunzzch-uoofunzzch.gz
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\bin\Debug\net10.0\Microsoft.Data.Sqlite.dll
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Sqlite.dll
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\bin\Debug\net10.0\SQLitePCLRaw.batteries_v2.dll
@@ -212,3 +211,5 @@ C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\bin\Debug\net10.0\runt
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\bin\Debug\net10.0\runtimes\win-arm64\native\e_sqlite3.dll
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\bin\Debug\net10.0\runtimes\win-x64\native\e_sqlite3.dll
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\obj\Debug\net10.0\compressed\dx1paz36tp-{0}-a2m2ogprkb-a2m2ogprkb.gz

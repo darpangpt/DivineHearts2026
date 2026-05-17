@@ -1,0 +1,210 @@
+@page
+@model TestWebApp.Pages.Admin.WorkshopsModel
+@{
+    ViewData["Title"] = "Manage Workshops";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h1>Manage Upcoming Workshops (@Model.Items.Count)</h1>
+        <a asp-page="/Admin/Index" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+        </a>
+    </div>
+
+    @if (!ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@error.ErrorMessage</div>
+            }
+        </div>
+    }
+
+    <!-- Add New Workshop -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-plus me-2"></i>Add New Workshop</h5>
+        </div>
+        <div class="card-body">
+            <form method="post" asp-page-handler="Add" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Title <span class="text-danger">*</span></label>
+                        <input asp-for="NewTitle" class="form-control" placeholder="e.g. Inner Peace Workshop" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Tag / Category</label>
+                        <input asp-for="NewTag" class="form-control" placeholder="e.g. Spiritual Growth" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Workshop Date <span class="text-danger">*</span></label>
+                        <input asp-for="NewWorkshopDate" type="date" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Duration</label>
+                        <input asp-for="NewDuration" class="form-control" placeholder="e.g. 2 Hours" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Format</label>
+                        <input asp-for="NewFormat" class="form-control" placeholder="e.g. Online (Live)" />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Display Order</label>
+                        <input asp-for="NewDisplayOrder" type="number" class="form-control" />
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <div class="form-check mb-2">
+                            <input asp-for="NewIsActive" type="checkbox" class="form-check-input" id="newIsActive" />
+                            <label class="form-check-label" for="newIsActive">Active</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Description</label>
+                        <textarea asp-for="NewDescription" class="form-control" rows="2" placeholder="Short description shown on the card"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Banner Image</label>
+                        <input asp-for="NewImageFile" type="file" class="form-control" accept="image/*" />
+                        <small class="text-muted">If left empty, a colour placeholder will be used.</small>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i> Add Workshop
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Workshop List -->
+    @if (Model.Items.Any())
+    {
+        <div class="row g-4">
+            @foreach (var item in Model.Items)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 @(!item.IsActive ? "opacity-50" : "")">
+                        @if (!string.IsNullOrEmpty(item.ImagePath))
+                        {
+                            <img src="@item.ImagePath" class="card-img-top" alt="@item.Title"
+                                 style="height:180px; object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <div style="height:180px; background: linear-gradient(135deg,#E07A8A,#6B3060); display:flex; align-items:center; justify-content:center;">
+                                <span class="text-white fw-bold">@item.Title</span>
+                            </div>
+                        }
+                        <div class="card-body p-3">
+                            @if (!string.IsNullOrEmpty(item.Tag))
+                            {
+                                <span class="badge bg-secondary mb-1">@item.Tag</span>
+                            }
+                            @if (!item.IsActive)
+                            {
+                                <span class="badge bg-warning text-dark mb-1">Hidden</span>
+                            }
+                            <h6 class="card-title mb-1">@item.Title</h6>
+                            <small class="text-muted d-block">
+                                <i class="fas fa-calendar-alt me-1"></i>@item.WorkshopDate.ToString("MMM dd, yyyy")
+                            </small>
+                            @if (!string.IsNullOrEmpty(item.Duration))
+                            {
+                                <small class="text-muted d-block"><i class="fas fa-clock me-1"></i>@item.Duration</small>
+                            }
+                        </div>
+                        <div class="card-footer p-2 d-flex gap-2">
+                            <!-- Edit Button -->
+                            <button class="btn btn-sm btn-outline-primary flex-fill"
+                                    data-bs-toggle="modal" data-bs-target="#editModal-@item.Id">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <!-- Delete -->
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id"
+                                  onsubmit="return confirm('Delete this workshop?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Modal -->
+                <div class="modal fade" id="editModal-@item.Id" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Edit Workshop</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <form method="post" asp-page-handler="Edit" enctype="multipart/form-data">
+                                <div class="modal-body">
+                                    <input type="hidden" asp-for="EditId" value="@item.Id" />
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Title</label>
+                                            <input asp-for="EditTitle" class="form-control" value="@item.Title" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Tag / Category</label>
+                                            <input asp-for="EditTag" class="form-control" value="@item.Tag" />
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Workshop Date</label>
+                                            <input asp-for="EditWorkshopDate" type="date" class="form-control"
+                                                   value="@item.WorkshopDate.ToString("yyyy-MM-dd")" />
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Duration</label>
+                                            <input asp-for="EditDuration" class="form-control" value="@item.Duration" />
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Format</label>
+                                            <input asp-for="EditFormat" class="form-control" value="@item.Format" />
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label">Display Order</label>
+                                            <input asp-for="EditDisplayOrder" type="number" class="form-control" value="@item.DisplayOrder" />
+                                        </div>
+                                        <div class="col-md-2 d-flex align-items-end">
+                                            <div class="form-check mb-2">
+                                                <input name="EditIsActive" type="checkbox" class="form-check-input"
+                                                       id="editIsActive-@item.Id" value="true"
+                                                       checked="@(item.IsActive ? "checked" : null)" />
+                                                <label class="form-check-label" for="editIsActive-@item.Id">Active</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Description</label>
+                                            <textarea asp-for="EditDescription" class="form-control" rows="2">@item.Description</textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Replace Image</label>
+                                            <input asp-for="EditImageFile" type="file" class="form-control" accept="image/*" />
+                                            @if (!string.IsNullOrEmpty(item.ImagePath))
+                                            {
+                                                <small class="text-muted">Current: @item.ImagePath</small>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info mt-4">No workshops yet. Add your first one above.</div>
+    }
+</div>
