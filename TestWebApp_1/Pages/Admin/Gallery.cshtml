@@ -1,0 +1,158 @@
+@page
+@model TestWebApp.Pages.Admin.GalleryModel
+@{
+    ViewData["Title"] = "Manage Gallery";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h1>Manage Gallery (@Model.Items.Count items)</h1>
+        <a asp-page="/Admin/Index" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+        </a>
+    </div>
+
+    @if (!ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@error.ErrorMessage</div>
+            }
+        </div>
+    }
+
+    <!-- Upload Form -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-upload me-2"></i>Upload New Image</h5>
+        </div>
+        <div class="card-body">
+            <form method="post" asp-page-handler="Upload" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Title <span class="text-danger">*</span></label>
+                        <input asp-for="Title" class="form-control" placeholder="e.g. Graduation Day 2025" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Category</label>
+                        <select asp-for="Category" class="form-control">
+                            <option value="">-- None --</option>
+                            <option value="events">Events</option>
+                            <option value="classes">Classes</option>
+                            <option value="achievements">Achievements</option>
+                            <option value="community">Community</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Image <span class="text-danger">*</span></label>
+                        <input asp-for="ImageFile" type="file" class="form-control" accept="image/*" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Description</label>
+                        <input asp-for="Description" class="form-control" placeholder="Short description shown on hover" />
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-upload me-1"></i> Upload Image
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Gallery Grid -->
+    @if (Model.Items.Any())
+    {
+        <div class="row g-4">
+            @foreach (var item in Model.Items)
+            {
+                <div class="col-md-4 col-lg-3">
+                    <div class="card h-100">
+                        <img src="@item.ImagePath" class="card-img-top" alt="@item.Title"
+                             style="height:200px; object-fit:cover;" />
+                        <div class="card-body p-2">
+                            <h6 class="card-title mb-1">@item.Title</h6>
+                            @if (!string.IsNullOrEmpty(item.Category))
+                            {
+                                <span class="badge bg-secondary mb-1">@item.Category</span>
+                            }
+                            @if (!string.IsNullOrEmpty(item.Description))
+                            {
+                                <p class="card-text small text-muted mb-1">@item.Description</p>
+                            }
+                            <p class="card-text small text-muted">@item.UploadedDate.ToString("MMM dd, yyyy")</p>
+                        </div>
+                        <div class="card-footer p-2 d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-primary flex-fill"
+                                    data-bs-toggle="modal" data-bs-target="#editModal@(item.Id)">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id" class="flex-fill">
+                                <button type="submit" class="btn btn-sm btn-outline-danger w-100"
+                                        onclick="return confirm('Delete this image?')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Edit Modal -->
+                    <div class="modal fade" id="editModal@(item.Id)" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Edit Gallery Item</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <form method="post" asp-page-handler="Edit" enctype="multipart/form-data">
+                                    <div class="modal-body">
+                                        <input type="hidden" asp-for="EditId" value="@item.Id" />
+                                        <div class="mb-3">
+                                            <label class="form-label">Title</label>
+                                            <input asp-for="EditTitle" class="form-control" value="@item.Title" />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Category</label>
+                                            <select asp-for="EditCategory" class="form-control">
+                                                <option value="">-- None --</option>
+                                                @foreach (var cat in new[] { "events", "classes", "achievements", "community" })
+                                                {
+                                                    <option value="@cat" selected="@(item.Category == cat ? "selected" : null)">
+                                                        @(char.ToUpper(cat[0]) + cat[1..])
+                                                    </option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Description</label>
+                                            <input asp-for="EditDescription" class="form-control" value="@item.Description" />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Replace Image <span class="text-muted small">(optional)</span></label>
+                                            <input asp-for="EditImageFile" type="file" class="form-control" accept="image/*" />
+                                        </div>
+                                        <img src="@item.ImagePath" class="img-fluid rounded" alt="@item.Title" />
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <h5>No images uploaded yet</h5>
+            <p>Use the form above to upload your first gallery image.</p>
+        </div>
+    }
+</div>

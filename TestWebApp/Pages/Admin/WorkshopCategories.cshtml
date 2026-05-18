@@ -1,0 +1,133 @@
+@page
+@model TestWebApp.Pages.Admin.WorkshopCategoriesModel
+@{
+    ViewData["Title"] = "Workshop Categories";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h1>Workshop Categories (@Model.Categories.Count)</h1>
+        <a asp-page="/Admin/Workshops" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-1"></i> Back to Workshops
+        </a>
+    </div>
+
+    @if (!ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @foreach (var e in ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@e.ErrorMessage</div>
+            }
+        </div>
+    }
+
+    <!-- Add Category -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-folder-plus me-2"></i>Add New Category</h5>
+        </div>
+        <div class="card-body">
+            <form method="post" asp-page-handler="Add">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label">Name <span class="text-danger">*</span></label>
+                        <input asp-for="NewName" class="form-control" placeholder="e.g. Spiritual Growth" />
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label">Description</label>
+                        <input asp-for="NewDescription" class="form-control" placeholder="Short description (optional)" />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Display Order</label>
+                        <input asp-for="NewDisplayOrder" type="number" class="form-control" />
+                    </div>
+                    <div class="col-md-1">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category List -->
+    @if (Model.Categories.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Order</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Workshops</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <tr>
+                            <td><span class="badge bg-secondary">@cat.DisplayOrder</span></td>
+                            <td><strong>@cat.Name</strong></td>
+                            <td class="text-muted small">@cat.Description</td>
+                            <td><span class="badge bg-primary">@cat.Workshops.Count</span></td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-primary me-1"
+                                        data-bs-toggle="modal" data-bs-target="#editCat-@cat.Id">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@cat.Id"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Delete category \'@cat.Name\'? Workshops in this category will be uncategorised.')">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <!-- Edit Modal -->
+                        <div class="modal fade" id="editCat-@cat.Id" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Edit Category</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <form method="post" asp-page-handler="Edit">
+                                        <div class="modal-body">
+                                            <input type="hidden" asp-for="EditId" value="@cat.Id" />
+                                            <div class="mb-3">
+                                                <label class="form-label">Name</label>
+                                                <input asp-for="EditName" class="form-control" value="@cat.Name" />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Description</label>
+                                                <input asp-for="EditDescription" class="form-control" value="@cat.Description" />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Display Order</label>
+                                                <input asp-for="EditDisplayOrder" type="number" class="form-control" value="@cat.DisplayOrder" />
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                            <button type="submit" class="btn btn-primary">Save</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">No categories yet. Add your first one above.</div>
+    }
+</div>

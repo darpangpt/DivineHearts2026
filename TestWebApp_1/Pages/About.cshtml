@@ -1,0 +1,94 @@
+@page
+@model TestWebApp.Pages.AboutModel
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<div class="container">
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3">About Divine Hearts</h1>
+        <p class="lead">Your trusted partner in lifelong learning and professional development</p>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="card info-card">
+                <div class="card-body">
+                    <h2 class="mb-4">Our Mission</h2>
+                    <p class="lead">
+                        At Divine Hearts, we are committed to making quality education accessible to everyone. 
+                        Our mission is to empower individuals with the knowledge and skills they need to succeed 
+                        in their personal and professional lives.
+                    </p>
+                    <p>
+                        We believe that education is the key to unlocking human potential. Through our innovative 
+                        teaching methods, expert instructors, and comprehensive curriculum, we strive to create 
+                        an engaging learning environment that inspires growth and achievement.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card info-card">
+                <div class="card-body">
+                    <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                    <p>
+                        To be the world's leading educational platform that transforms lives through 
+                        accessible, high-quality learning experiences. We envision a future where 
+                        everyone has the opportunity to reach their full potential through education.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card info-card">
+                <div class="card-body">
+                    <h3><i class="fas fa-heart"></i> Our Values</h3>
+                    <ul>
+                        <li><strong>Excellence:</strong> We maintain the highest standards in everything we do</li>
+                        <li><strong>Innovation:</strong> We continuously evolve our teaching methods</li>
+                        <li><strong>Integrity:</strong> We operate with honesty and transparency</li>
+                        <li><strong>Inclusivity:</strong> We welcome learners from all backgrounds</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="card info-card">
+                <div class="card-body">
+                    <h2 class="mb-4">Who can join</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <h4><i class="fas fa-chalkboard-teacher"></i> Expert Instruction</h4>
+                            <p>Our instructors are industry leaders with real-world experience and a passion for teaching.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h4><i class="fas fa-clock"></i> Flexible Scheduling</h4>
+                            <p>Learn at your own pace with options for both live sessions and recorded materials.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h4><i class="fas fa-hands-helping"></i> Personal Support</h4>
+                            <p>Get one-on-one guidance and support throughout your learning journey.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h4><i class="fas fa-globe"></i> Global Community</h4>
+                            <p>Connect with learners from around the world and expand your network.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mb-5">
+        <h2 class="mb-4">Ready to Start Your Learning Journey?</h2>
+        <p class="lead mb-4">Join thousands of students who have transformed their careers with our programs</p>
+        <a asp-page="/Register" class="btn btn-primary btn-lg">Register for Upcoming Classes</a>
+    </div>
+</div>

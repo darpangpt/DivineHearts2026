@@ -84,7 +84,10 @@
                     </div>
                     <p class="lead">Upcoming Workshops</p>
                     <p class="text-muted">Add, edit, reorder and toggle visibility of workshops shown on the home page.</p>
-                    <a asp-page="/Admin/Workshops" class="btn btn-primary btn-lg mt-2">Manage Workshops</a>
+                    <div class="d-flex gap-2 justify-content-center mt-2">
+                        <a asp-page="/Admin/Workshops" class="btn btn-primary btn-lg">Manage Workshops</a>
+                        <a asp-page="/Admin/WorkshopCategories" class="btn btn-outline-primary btn-lg">Categories</a>
+                    </div>
                 </div>
             </div>
         </div>

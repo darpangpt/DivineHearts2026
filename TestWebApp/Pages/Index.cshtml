@@ -68,13 +68,39 @@
 <section class="workshops-section py-5">
     <div class="container">
         <div class="section-header text-center mb-5">
-            <h2 class="section-title">Upcoming Workshops</h2>
+            <div class="workshops-title-wrap">
+                <span class="workshops-icon-left"><i class="fas fa-sparkles"></i></span>
+                <h2 class="section-title workshops-heading">
+                    Upcoming Workshops
+                    <span class="workshops-cal-icon" title="Workshop Calendar">
+                        <i class="fas fa-calendar-alt"></i>
+                    </span>
+                </h2>
+                <span class="workshops-icon-right"><i class="fas fa-sparkles"></i></span>
+            </div>
             <p class="section-subtitle">Explore our upcoming live sessions — reserve your seat today</p>
+            <div class="workshops-divider">
+                <span></span><i class="fas fa-om"></i><span></span>
+            </div>
         </div>
         <div class="row g-4">
 
             @if (Model.Workshops.Any())
             {
+                <!-- Category Filter Tabs -->
+                @if (Model.Categories.Any())
+                {
+                    <div class="col-12">
+                        <div class="workshop-filter-tabs">
+                            <button class="filter-tab active" data-filter="all">All</button>
+                            @foreach (var cat in Model.Categories)
+                            {
+                                <button class="filter-tab" data-filter="cat-@cat.Id">@cat.Name</button>
+                            }
+                        </div>
+                    </div>
+                }
+
                 var colors = new[] { "E07A8A", "6B3060", "5BBFB5", "C4546A", "3D9E94" };
                 int ci = 0;
                 @foreach (var ws in Model.Workshops)
@@ -83,7 +109,9 @@
                     var imgSrc = !string.IsNullOrEmpty(ws.ImagePath)
                         ? ws.ImagePath
                         : $"https://placehold.co/600x320/{color}/ffffff?text={Uri.EscapeDataString(ws.Title)}";
-                    <div class="col-md-6 col-lg-4">
+                    var filterClass = ws.CategoryId.HasValue ? $"cat-{ws.CategoryId}" : "uncategorised";
+                    var tagLabel = ws.Category?.Name ?? ws.Tag;
+                    <div class="col-md-6 col-lg-4 workshop-item @filterClass">
                         <div class="workshop-card">
                             <div class="workshop-image-wrap">
                                 <img src="@imgSrc" alt="@ws.Title" class="workshop-img" />
@@ -93,9 +121,9 @@
                                 </div>
                             </div>
                             <div class="workshop-body">
-                                @if (!string.IsNullOrEmpty(ws.Tag))
+                                @if (!string.IsNullOrEmpty(tagLabel))
                                 {
-                                    <span class="workshop-tag">@ws.Tag</span>
+                                    <span class="workshop-tag">@tagLabel</span>
                                 }
                                 <h4 class="workshop-title">@ws.Title</h4>
                                 @if (!string.IsNullOrEmpty(ws.Description))

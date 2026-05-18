@@ -296,6 +296,9 @@ namespace TestWebApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Description")
                         .HasMaxLength(1000)
                         .HasColumnType("TEXT");
@@ -332,7 +335,46 @@ namespace TestWebApp.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryId");
+
                     b.ToTable("Workshops");
+                });
+
+            modelBuilder.Entity("TestWebApp.Models.WorkshopCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("WorkshopCategories");
+                });
+
+            modelBuilder.Entity("TestWebApp.Models.Workshop", b =>
+                {
+                    b.HasOne("TestWebApp.Models.WorkshopCategory", "Category")
+                        .WithMany("Workshops")
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("TestWebApp.Models.WorkshopCategory", b =>
+                {
+                    b.Navigation("Workshops");
                 });
 #pragma warning restore 612, 618
         }

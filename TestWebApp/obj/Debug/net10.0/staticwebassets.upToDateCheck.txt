@@ -1,4 +1,3 @@
-wwwroot\css\site.css
 wwwroot\favicon.ico
 wwwroot\images\image1.jpg
 wwwroot\images\logo.jpg
@@ -66,6 +65,7 @@ wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
 wwwroot\uploads\gallery\0f214310-45c0-47e0-92d6-7cd3bfb1c080.png
+wwwroot\css\site.css
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\wwwroot\favicon.ico
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\wwwroot\js\site.js
 C:\Users\darpan.gupta3\source\repos\TestWebApp\TestWebApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TestWebApp.Data;
 using TestWebApp.Models;
@@ -19,6 +20,7 @@ namespace TestWebApp.Pages.Admin
         }
 
         public List<Workshop> Items { get; set; } = new();
+        public List<SelectListItem> CategoryOptions { get; set; } = new();
 
         // --- Add form ---
         [BindProperty]
@@ -26,7 +28,7 @@ namespace TestWebApp.Pages.Admin
         public string NewTitle { get; set; } = string.Empty;
 
         [BindProperty]
-        public string? NewTag { get; set; }
+        public int? NewCategoryId { get; set; }
 
         [BindProperty]
         public string? NewDescription { get; set; }
@@ -57,7 +59,7 @@ namespace TestWebApp.Pages.Admin
         public string? EditTitle { get; set; }
 
         [BindProperty]
-        public string? EditTag { get; set; }
+        public int? EditCategoryId { get; set; }
 
         [BindProperty]
         public string? EditDescription { get; set; }
@@ -83,9 +85,11 @@ namespace TestWebApp.Pages.Admin
         public async Task OnGetAsync()
         {
             Items = await _context.Workshops
+                .Include(w => w.Category)
                 .OrderBy(w => w.DisplayOrder)
                 .ThenByDescending(w => w.WorkshopDate)
                 .ToListAsync();
+            CategoryOptions = await BuildCategoryOptionsAsync();
         }
 
         public async Task<IActionResult> OnPostAddAsync()
@@ -94,6 +98,7 @@ namespace TestWebApp.Pages.Admin
             {
                 ModelState.AddModelError(string.Empty, "Title is required.");
                 Items = await LoadItemsAsync();
+                CategoryOptions = await BuildCategoryOptionsAsync();
                 return Page();
             }
 
@@ -104,7 +109,7 @@ namespace TestWebApp.Pages.Admin
             _context.Workshops.Add(new Workshop
             {
                 Title        = NewTitle,
-                Tag          = NewTag,
+                CategoryId   = NewCategoryId,
                 Description  = NewDescription,
                 WorkshopDate = NewWorkshopDate,
                 Duration     = NewDuration,
@@ -124,7 +129,7 @@ namespace TestWebApp.Pages.Admin
             if (item == null) return RedirectToPage();
 
             item.Title        = EditTitle ?? item.Title;
-            item.Tag          = EditTag;
+            item.CategoryId   = EditCategoryId;
             item.Description  = EditDescription;
             item.WorkshopDate = EditWorkshopDate;
             item.Duration     = EditDuration;
@@ -157,7 +162,21 @@ namespace TestWebApp.Pages.Admin
         }
 
         private async Task<List<Workshop>> LoadItemsAsync() =>
-            await _context.Workshops.OrderBy(w => w.DisplayOrder).ThenByDescending(w => w.WorkshopDate).ToListAsync();
+            await _context.Workshops
+                .Include(w => w.Category)
+                .OrderBy(w => w.DisplayOrder)
+                .ThenByDescending(w => w.WorkshopDate)
+                .ToListAsync();
+
+        private async Task<List<SelectListItem>> BuildCategoryOptionsAsync()
+        {
+            var cats = await _context.WorkshopCategories
+                .OrderBy(c => c.DisplayOrder).ThenBy(c => c.Name)
+                .ToListAsync();
+            var list = cats.Select(c => new SelectListItem(c.Name, c.Id.ToString())).ToList();
+            list.Insert(0, new SelectListItem("-- No Category --", ""));
+            return list;
+        }
 
         private async Task<string> SaveImageAsync(IFormFile file)
         {

@@ -1,0 +1,203 @@
+@page
+@model TestWebApp.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+
+    var countries = new List<string>
+    {
+        "India",
+        "Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia",
+        "Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin",
+        "Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi",
+        "Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia",
+        "Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica",
+        "Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini",
+        "Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada",
+        "Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","Indonesia","Iran",
+        "Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait",
+        "Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg",
+        "Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius",
+        "Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia",
+        "Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia",
+        "Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines",
+        "Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia",
+        "Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal",
+        "Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia",
+        "South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland",
+        "Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago",
+        "Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom",
+        "United States","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"
+    };
+}
+
+<div class="container">
+    <div class="text-center mb-4">
+        <h1 class="display-4">Register for Upcoming Classes</h1>
+        <p class="lead">Start your divine journey today!</p>
+    </div>
+
+    <div class="register-container">
+        <h2>Registration Form</h2>
+
+        @if (Model.IsRegistered)
+        {
+            <div class="alert alert-success" role="alert">
+                <h4 class="alert-heading">Registration Successful!</h4>
+                <p>Thank you for registering, <strong>@Model.FullName</strong>! We're excited to have you join our upcoming <strong>@Model.SelectedCourse</strong> class.</p>
+                <hr>
+                <p class="mb-0">We will get in touch with you shortly with further details.</p>
+            </div>
+            <div class="text-center">
+                <a asp-page="/Index" class="btn btn-primary">Back to Home</a>
+            </div>
+        }
+        else
+        {
+            <form method="post">
+
+                <!-- ── Row 1: Full Name + Phone ── -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                        <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PhoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                        <input asp-for="PhoneNumber" class="form-control" placeholder="e.g. 9873012668" />
+                        <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <!-- ── Row 2: Email + Age ── -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label">
+                            Email Address
+                            <span class="badge-optional">Optional</span>
+                        </label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="youremail@example.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Age" class="form-label">
+                            Age
+                            <span class="badge-optional">Optional</span>
+                        </label>
+                        <input asp-for="Age" type="number" class="form-control" placeholder="e.g. 25" min="1" max="120" />
+                        <span asp-validation-for="Age" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <!-- ── Row 3: Gender (mandatory) ── -->
+                <div class="mb-3">
+                    <label class="form-label">Gender <span class="text-danger">*</span></label>
+                    <div class="gender-radio-group">
+                        <div class="form-check form-check-inline gender-option">
+                            <input class="form-check-input" type="radio" asp-for="Gender" id="genderMale" value="Male" />
+                            <label class="form-check-label" for="genderMale">
+                                <i class="fas fa-mars me-1"></i> Male
+                            </label>
+                        </div>
+                        <div class="form-check form-check-inline gender-option">
+                            <input class="form-check-input" type="radio" asp-for="Gender" id="genderFemale" value="Female" />
+                            <label class="form-check-label" for="genderFemale">
+                                <i class="fas fa-venus me-1"></i> Female
+                            </label>
+                        </div>
+                        <div class="form-check form-check-inline gender-option">
+                            <input class="form-check-input" type="radio" asp-for="Gender" id="genderOther" value="Other" />
+                            <label class="form-check-label" for="genderOther">
+                                <i class="fas fa-genderless me-1"></i> Other
+                            </label>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Gender" class="text-danger small d-block mt-1"></span>
+                </div>
+
+                <!-- ── Row 4: Category ── -->
+                <div class="mb-3">
+                    <label asp-for="SelectedCourse" class="form-label">Select Category <span class="text-danger">*</span></label>
+                    <select asp-for="SelectedCourse" class="form-control">
+                        <option value="">-- Choose a category --</option>
+                        <option value="Category 1 – Kids Zone (Nursery, KG & 1st)">Category 1 – Kids Zone (Nursery, KG &amp; 1st class)</option>
+                        <option value="Category 2 – Kids Zone (2nd & 3rd)">Category 2 – Kids Zone (2nd &amp; 3rd class)</option>
+                        <option value="Category 3 – Kids Zone (4th & 5th)">Category 3 – Kids Zone (4th &amp; 5th class)</option>
+                        <option value="Category 4 – Junior Section (6th–8th)">Category 4 – Junior Section (6th to 8th class)</option>
+                        <option value="Category 5 – Senior Section (9th–12th)">Category 5 – Senior Section (9th to 12th class)</option>
+                        <option value="Category 6 – College Students & Working Bachelors">Category 6 – College Students &amp; Working Bachelors</option>
+                        <option value="Category 7 – Working Parents">Category 7 – Working Parents</option>
+                        <option value="Category 8 – Housewives">Category 8 – Housewives</option>
+                    </select>
+                    <span asp-validation-for="SelectedCourse" class="text-danger small"></span>
+                </div>
+
+                <!-- ── Row 5: Location + Country ── -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Location" class="form-label">
+                            Location / City
+                            <span class="badge-optional">Optional</span>
+                        </label>
+                        <input asp-for="Location" class="form-control" placeholder="e.g. New Delhi" />
+                        <span asp-validation-for="Location" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Country" class="form-label">
+                            Country
+                            <span class="badge-optional">Optional</span>
+                        </label>
+                        <select asp-for="Country" class="form-control">
+                            <option value="">-- Select country --</option>
+                            @foreach (var c in countries)
+                            {
+                                <option value="@c">@c</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Country" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <!-- ── Row 6: Referrer ── -->
+                <div class="mb-3">
+                    <label asp-for="ReferrerNameAndLocation" class="form-label">
+                        Referred By (Name &amp; Location)
+                        <span class="badge-optional">Optional</span>
+                    </label>
+                    <input asp-for="ReferrerNameAndLocation" class="form-control"
+                           placeholder="e.g. Sunita Sharma, Pitampura Delhi" />
+                    <span asp-validation-for="ReferrerNameAndLocation" class="text-danger small"></span>
+                </div>
+
+                <!-- ── Row 7: Comments ── -->
+                <div class="mb-4">
+                    <label asp-for="Comments" class="form-label">
+                        Additional Comments
+                        <span class="badge-optional">Optional</span>
+                    </label>
+                    <textarea asp-for="Comments" class="form-control" rows="3"
+                              placeholder="Any questions or notes for us..."></textarea>
+                </div>
+
+                <p class="text-muted small mb-3">Fields marked with <span class="text-danger">*</span> are mandatory.</p>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane me-2"></i> Complete Registration
+                    </button>
+                </div>
+            </form>
+        }
+    </div>
+
+    <div class="text-center mt-5">
+        <p class="text-muted">
+            Questions about our sessions? <a asp-page="/About">Learn more about us</a> or
+            <a asp-page="/ContactUs">contact our team</a>.
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

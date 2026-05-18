@@ -1,0 +1,156 @@
+@page
+@model TestWebApp.Pages.WhatWeOfferModel
+@{
+    ViewData["Title"] = "Who Can Join";
+}
+
+<div class="container">
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3">Who Can Join</h1>
+        <p class="lead">Comprehensive educational programs designed for your success</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-4">
+            <div class="card offer-card">
+                <div class="card-body">
+                    <div class="offer-icon mb-3">
+                        <i class="fas fa-graduation-cap fa-3x"></i>
+                    </div>
+                    <h3>Academic Courses</h3>
+                    <p>Comprehensive courses covering various subjects with expert instructors and interactive learning materials.</p>
+                    <ul class="offer-list">
+                        <li>Mathematics & Science</li>
+                        <li>Language Arts</li>
+                        <li>Social Studies</li>
+                        <li>Arts & Humanities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card offer-card">
+                <div class="card-body">
+                    <div class="offer-icon mb-3">
+                        <i class="fas fa-laptop-code fa-3x"></i>
+                    </div>
+                    <h3>Technology & Coding</h3>
+                    <p>Modern technology courses to prepare you for the digital future with hands-on projects.</p>
+                    <ul class="offer-list">
+                        <li>Web Development</li>
+                        <li>Mobile App Development</li>
+                        <li>Data Science</li>
+                        <li>Artificial Intelligence</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card offer-card">
+                <div class="card-body">
+                    <div class="offer-icon mb-3">
+                        <i class="fas fa-briefcase fa-3x"></i>
+                    </div>
+                    <h3>Professional Development</h3>
+                    <p>Build essential skills for career advancement and personal growth in today's competitive world.</p>
+                    <ul class="offer-list">
+                        <li>Leadership Training</li>
+                        <li>Communication Skills</li>
+                        <li>Project Management</li>
+                        <li>Entrepreneurship</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card offer-card">
+                <div class="card-body">
+                    <div class="offer-icon mb-3">
+                        <i class="fas fa-chart-line fa-3x"></i>
+                    </div>
+                    <h3>Business & Finance</h3>
+                    <p>Learn essential business concepts and financial literacy to succeed in the business world.</p>
+                    <ul class="offer-list">
+                        <li>Digital Marketing</li>
+                        <li>Accounting Basics</li>
+                        <li>Business Strategy</li>
+                        <li>Investment Fundamentals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card offer-card">
+                <div class="card-body">
+                    <div class="offer-icon mb-3">
+                        <i class="fas fa-paint-brush fa-3x"></i>
+                    </div>
+                    <h3>Creative Arts</h3>
+                    <p>Explore your creative side with courses in visual arts, design, and creative expression.</p>
+                    <ul class="offer-list">
+                        <li>Graphic Design</li>
+                        <li>Photography</li>
+                        <li>Video Production</li>
+                        <li>Creative Writing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card offer-card">
+                <div class="card-body">
+                    <div class="offer-icon mb-3">
+                        <i class="fas fa-heart fa-3x"></i>
+                    </div>
+                    <h3>Personal Growth</h3>
+                    <p>Develop mindfulness, emotional intelligence, and life skills for holistic development.</p>
+                    <ul class="offer-list">
+                        <li>Mindfulness & Meditation</li>
+                        <li>Time Management</li>
+                        <li>Goal Setting</li>
+                        <li>Health & Wellness</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="card info-card highlight-card">
+                <div class="card-body">
+                    <h2 class="mb-4 text-center">Our Learning Approach</h2>
+                    <div class="row g-4">
+                        <div class="col-md-3 text-center">
+                            <i class="fas fa-video fa-3x mb-3 approach-icon"></i>
+                            <h4>Live Sessions</h4>
+                            <p>Interactive classes with real-time Q&A</p>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <i class="fas fa-book-open fa-3x mb-3 approach-icon"></i>
+                            <h4>Study Materials</h4>
+                            <p>Comprehensive resources and guides</p>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <i class="fas fa-tasks fa-3x mb-3 approach-icon"></i>
+                            <h4>Assignments</h4>
+                            <p>Practical projects and exercises</p>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <i class="fas fa-certificate fa-3x mb-3 approach-icon"></i>
+                            <h4>Certification</h4>
+                            <p>Recognized certificates upon completion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mb-5">
+        <h2 class="mb-4">Find the Perfect Course for You</h2>
+        <p class="lead mb-4">Browse our catalog and start your learning journey today</p>
+        <a asp-page="/Register" class="btn btn-primary btn-lg me-3">Register Now</a>
+        <a asp-page="/ContactUs" class="btn btn-outline-primary btn-lg">Contact Us for More Info</a>
+    </div>
+</div>

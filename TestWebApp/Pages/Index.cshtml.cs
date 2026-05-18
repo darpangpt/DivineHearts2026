@@ -15,10 +15,17 @@ namespace TestWebApp.Pages
         }
 
         public List<Workshop> Workshops { get; set; } = new();
+        public List<WorkshopCategory> Categories { get; set; } = new();
 
         public async Task OnGetAsync()
         {
+            Categories = await _context.WorkshopCategories
+                .OrderBy(c => c.DisplayOrder)
+                .ThenBy(c => c.Name)
+                .ToListAsync();
+
             Workshops = await _context.Workshops
+                .Include(w => w.Category)
                 .Where(w => w.IsActive)
                 .OrderBy(w => w.DisplayOrder)
                 .ThenBy(w => w.WorkshopDate)

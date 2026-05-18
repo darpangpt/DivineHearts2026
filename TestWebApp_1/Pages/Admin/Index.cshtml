@@ -1,0 +1,149 @@
+@page
+@model TestWebApp.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="display-4 mb-1">Admin Dashboard</h1>
+            <p class="lead mb-0 text-muted">Manage registrations and contact messages</p>
+        </div>
+        <div class="text-end">
+            <span class="d-block text-muted small mb-2">
+                <i class="fas fa-user-shield me-1"></i> Logged in as <strong>@User.Identity?.Name</strong>
+            </span>
+            <a asp-page="/Admin/Logout" class="btn btn-outline-danger btn-sm">
+                <i class="fas fa-sign-out-alt me-1"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card admin-card">
+                <div class="card-body text-center">
+                    <div class="admin-icon mb-3">
+                        <i class="fas fa-user-graduate fa-4x"></i>
+                    </div>
+                    <h2 class="display-5">@Model.TotalRegistrations</h2>
+                    <p class="lead">Total Registrations</p>
+                    <a asp-page="/Admin/Registrations" class="btn btn-primary btn-lg mt-3">View All Registrations</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card admin-card">
+                <div class="card-body text-center">
+                    <div class="admin-icon mb-3">
+                        <i class="fas fa-envelope fa-4x"></i>
+                    </div>
+                    <h2 class="display-5">@Model.TotalContactMessages</h2>
+                    <p class="lead">Contact Messages</p>
+                    <span class="badge bg-danger fs-6">@Model.UnreadMessages Unread</span>
+                    <a asp-page="/Admin/ContactMessages" class="btn btn-primary btn-lg mt-3 d-block">View All Messages</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-12">
+            <div class="card admin-card">
+                <div class="card-body text-center">
+                    <div class="admin-icon mb-3">
+                        <i class="fas fa-images fa-4x"></i>
+                    </div>
+                    <p class="lead">Gallery</p>
+                    <p class="text-muted">Upload, edit and delete images shown on the public Gallery page.</p>
+                    <a asp-page="/Admin/Gallery" class="btn btn-primary btn-lg mt-2">Manage Gallery</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card admin-card">
+                <div class="card-body text-center">
+                    <div class="admin-icon mb-3">
+                        <i class="fas fa-user-tie fa-4x"></i>
+                    </div>
+                    <p class="lead">Our Founder</p>
+                    <p class="text-muted">Edit the photo, bio, stats, quote and all content on the Founder page.</p>
+                    <a asp-page="/Admin/OurFounder" class="btn btn-primary btn-lg mt-2">Edit Founder Page</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-12">
+            <div class="card admin-card">
+                <div class="card-body text-center">
+                    <div class="admin-icon mb-3">
+                        <i class="fas fa-calendar-alt fa-4x"></i>
+                    </div>
+                    <p class="lead">Upcoming Workshops</p>
+                    <p class="text-muted">Add, edit, reorder and toggle visibility of workshops shown on the home page.</p>
+                    <a asp-page="/Admin/Workshops" class="btn btn-primary btn-lg mt-2">Manage Workshops</a>
+                </div>
+            </div>
+        </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card info-card">
+                <div class="card-body">
+                    <h2 class="mb-4">Recent Activity</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Latest Registrations</h4>
+                            @if (Model.RecentRegistrations.Any())
+                            {
+                                <ul class="list-group">
+                                    @foreach (var reg in Model.RecentRegistrations)
+                                    {
+                                        <li class="list-group-item">
+                                            <strong>@reg.FullName</strong><br />
+                                            <small class="text-muted">@reg.Email - @reg.RegistrationDate.ToString("MMM dd, yyyy")</small>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <p class="text-muted">No registrations yet.</p>
+                            }
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Latest Contact Messages</h4>
+                            @if (Model.RecentContactMessages.Any())
+                            {
+                                <ul class="list-group">
+                                    @foreach (var msg in Model.RecentContactMessages)
+                                    {
+                                        <li class="list-group-item @(msg.IsRead ? "" : "bg-light")">
+                                            <strong>@msg.Name</strong> - @msg.Subject<br />
+                                            <small class="text-muted">@msg.SubmittedDate.ToString("MMM dd, yyyy")</small>
+                                            @if (!msg.IsRead)
+                                            {
+                                                <span class="badge bg-danger">New</span>
+                                            }
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <p class="text-muted">No contact messages yet.</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mb-5">
+        <a asp-page="/Index" class="btn btn-outline-primary btn-lg">Back to Website</a>
+    </div>
+</div>
